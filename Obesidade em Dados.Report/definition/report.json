@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "ObesidadeInsight.json",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "fundo_capa.png",
+          "path": "fundo_capa.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_combinados.png",
+          "path": "fundo_combinados.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_estilo.png",
+          "path": "fundo_estilo.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_habitos.png",
+          "path": "fundo_habitos.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_insights.png",
+          "path": "fundo_insights.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_perfil_nivel.png",
+          "path": "fundo_perfil_nivel.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_sobre.png",
+          "path": "fundo_sobre.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_tt_categoria.png",
+          "path": "fundo_tt_categoria.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_tt_celula.png",
+          "path": "fundo_tt_celula.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_tt_combinacao.png",
+          "path": "fundo_tt_combinacao.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_tt_distribuicao.png",
+          "path": "fundo_tt_distribuicao.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_tt_fator.png",
+          "path": "fundo_tt_fator.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_tt_nivel.png",
+          "path": "fundo_tt_nivel.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_tt_recorte.png",
+          "path": "fundo_tt_recorte.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo_visao_geral.png",
+          "path": "fundo_visao_geral.png",
+          "type": "Image"
+        },
+        {
+          "name": "ObesidadeInsight.json",
+          "path": "ObesidadeInsight.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

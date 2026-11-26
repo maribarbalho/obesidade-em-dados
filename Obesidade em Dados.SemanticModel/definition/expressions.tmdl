@@ -1,0 +1,8 @@
+/// Pasta que contém o arquivo Obesidade.csv (terminar com barra invertida). Ajuste ao clonar o projeto em outro computador.
+expression CaminhoDados = "C:\Users\Mariana\Documents\Projetos de Dados\obesidade-em-dados\Dados\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a46a3900-aec1-483e-b2e8-6648f7b24302
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,365 @@
+/// Uma linha por respondente da pesquisa (2.111 registros). Origem: Dados/Obesidade.csv (UCI "Estimation of obesity levels based on eating habits and physical condition", traduzida).
+table fRespondentes
+	lineageTag: c2cd19fc-7c3e-4d78-8a92-522bb63417e9
+
+	/// Chave técnica criada no Power Query (índice da linha no arquivo de origem).
+	column 'ID Respondente'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 15908dfd-b283-4c34-acf9-98aaebeb8e35
+		summarizeBy: none
+		sourceColumn: ID Respondente
+
+	column Gênero
+		dataType: string
+		lineageTag: 693efb19-a2bd-4f1e-b9ce-f3ed58d5be09
+		summarizeBy: none
+		sourceColumn: Gênero
+
+	/// Idade em anos completos (parte inteira do valor de origem, mesma regra da V1).
+	column Idade
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ca41695-7b68-4c8c-944b-2314eff4e14d
+		summarizeBy: none
+		sourceColumn: Idade
+
+	/// Faixas mantidas da V1: Menor de 18, 18 a 30, 31 a 45, 46 a 60, Acima de 60.
+	column 'Faixa Etária'
+		dataType: string
+		lineageTag: f86f82ff-9658-49e9-826f-4e6d207087e3
+		summarizeBy: none
+		sourceColumn: Faixa Etária
+		sortByColumn: 'Ordem Faixa Etária'
+
+	column 'Ordem Faixa Etária'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 292ed961-c0a0-4388-9956-ec8ac451a49b
+		summarizeBy: none
+		sourceColumn: Ordem Faixa Etária
+
+	column 'Altura (m)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5d1c33ca-f577-44fd-a1b9-1474f959fc06
+		summarizeBy: none
+		sourceColumn: Altura (m)
+
+	column 'Peso (kg)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 551c13f9-7ea4-4989-9fa9-604539b93264
+		summarizeBy: none
+		sourceColumn: Peso (kg)
+
+	/// Índice de Massa Corporal = Peso (kg) / Altura (m)². Calculado no Power Query (na V1 era coluna calculada DAX; mesmo resultado).
+	column IMC
+		dataType: double
+		formatString: 0.0
+		lineageTag: d726f2e4-e393-4a55-ab15-95c21806d6a2
+		summarizeBy: none
+		sourceColumn: IMC
+
+	/// Classe de IMC pelos pontos de corte da OMS para adultos. Usada apenas para checar a consistência do rótulo "Nível de Obesidade". Menores de 18 anos não se aplicam.
+	column 'Classe IMC (OMS)'
+		dataType: string
+		lineageTag: 43d7bc51-9503-40da-b2f4-1f4ab329e712
+		summarizeBy: none
+		sourceColumn: Classe IMC (OMS)
+
+	/// family_history: Algum membro da família sofreu ou sofre de excesso de peso?
+	column 'Histórico Familiar'
+		dataType: string
+		lineageTag: c0e35088-40f2-4012-8dbf-124ff25dfbf3
+		summarizeBy: none
+		sourceColumn: Histórico Familiar
+
+	/// FAVC: Você come alimentos altamente calóricos com frequência?
+	column 'Consumo Frequente de Calóricos'
+		dataType: string
+		lineageTag: c3484e2d-b648-4e2b-b287-ca8fd9ce6fc0
+		summarizeBy: none
+		sourceColumn: Consumo Frequente de Calóricos
+
+	column 'Cód Vegetais'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b12049b-6394-4dec-bdd4-5b2627423f39
+		summarizeBy: none
+		sourceColumn: Cód Vegetais
+
+	/// FCVC: Você costuma comer vegetais nas suas refeições? (1 Raramente, 2 Às vezes, 3 Sempre)
+	column 'Consumo de Vegetais'
+		dataType: string
+		lineageTag: 56091285-cf62-4da6-b7eb-645a7fb74d79
+		summarizeBy: none
+		sourceColumn: Consumo de Vegetais
+		sortByColumn: 'Cód Vegetais'
+
+	/// NCP: número de refeições principais por dia (1 a 4).
+	column 'Refeições Principais (nº)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5cad786-cff6-41a0-89f1-1b381de6d301
+		summarizeBy: none
+		sourceColumn: Refeições Principais (nº)
+
+	/// NCP: Quantas refeições principais você faz diariamente?
+	column 'Refeições Principais'
+		dataType: string
+		lineageTag: 0110143b-3f46-4c26-9975-8a5065679121
+		summarizeBy: none
+		sourceColumn: Refeições Principais
+		sortByColumn: 'Refeições Principais (nº)'
+
+	column 'Cód Lanches'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aec28f47-e2cd-4201-93d7-77f32ee763a2
+		summarizeBy: none
+		sourceColumn: Cód Lanches
+
+	/// CAEC: Você come alguma coisa entre as refeições?
+	column 'Lanches entre Refeições'
+		dataType: string
+		lineageTag: c3b8a799-5aa9-40cb-82e7-82bb8e3f0193
+		summarizeBy: none
+		sourceColumn: Lanches entre Refeições
+		sortByColumn: 'Cód Lanches'
+
+	/// SMOKE: Você fuma?
+	column Fumante
+		dataType: string
+		lineageTag: 897f67b4-0780-4727-a9ab-23251b275176
+		summarizeBy: none
+		sourceColumn: Fumante
+
+	column 'Cód Água'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a66ab56-8ae0-45cc-ba6c-ccf104e5a30c
+		summarizeBy: none
+		sourceColumn: Cód Água
+
+	/// CH2O: Quanta água você bebe diariamente? (1 Até 1 L, 2 De 1 a 2 L, 3 Mais de 2 L)
+	column 'Consumo de Água'
+		dataType: string
+		lineageTag: f59953e9-b7b0-41cc-b1eb-7d0902caf219
+		summarizeBy: none
+		sourceColumn: Consumo de Água
+		sortByColumn: 'Cód Água'
+
+	/// SCC: Você monitora as calorias que ingere diariamente?
+	column 'Monitora Calorias'
+		dataType: string
+		lineageTag: 6c4f5f78-1248-4647-ad9c-33aedf17c49c
+		summarizeBy: none
+		sourceColumn: Monitora Calorias
+
+	column 'Cód Atividade Física'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2b7d8a32-31c9-4aa9-bbc2-6743bcf50036
+		summarizeBy: none
+		sourceColumn: Cód Atividade Física
+
+	/// FAF: Com que frequência você pratica atividade física? Escala ordinal 0 a 3 (0 Nenhuma, 1 Baixa, 2 Moderada, 3 Alta).
+	column 'Atividade Física'
+		dataType: string
+		lineageTag: a0052e45-7512-46e0-baa1-8d01fee869f0
+		summarizeBy: none
+		sourceColumn: Atividade Física
+		sortByColumn: 'Cód Atividade Física'
+
+	column 'Cód Tempo de Telas'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ba6a59f-ea40-415d-b32c-0103da48dd54
+		summarizeBy: none
+		sourceColumn: Cód Tempo de Telas
+
+	/// TUE: tempo de uso de dispositivos tecnológicos. Escala ordinal 0 a 2 (0 Baixo, 1 Moderado, 2 Alto).
+	column 'Tempo de Telas'
+		dataType: string
+		lineageTag: 0f2fbfb0-e679-4135-9a2c-dbcf5a4848bf
+		summarizeBy: none
+		sourceColumn: Tempo de Telas
+		sortByColumn: 'Cód Tempo de Telas'
+
+	column 'Cód Álcool'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89ed0e61-f3df-4c58-815d-00b8127719c3
+		summarizeBy: none
+		sourceColumn: Cód Álcool
+
+	/// CALC: Com que frequência você bebe álcool?
+	column 'Consumo de Álcool'
+		dataType: string
+		lineageTag: 5d59b9b1-226f-43fc-abf9-453a82b83c7d
+		summarizeBy: none
+		sourceColumn: Consumo de Álcool
+		sortByColumn: 'Cód Álcool'
+
+	/// MTRANS: Qual meio de transporte você costuma usar?
+	column 'Meio de Transporte'
+		dataType: string
+		lineageTag: 97f427b0-23fe-40d2-bfdc-a4959b3b3bb1
+		summarizeBy: none
+		sourceColumn: Meio de Transporte
+
+	/// Coluna-alvo da base (Obesity). Relaciona-se com dNivelObesidade.
+	column 'Nível de Obesidade'
+		dataType: string
+		lineageTag: c743f284-d916-4ac9-9477-8947538be266
+		summarizeBy: none
+		sourceColumn: Nível de Obesidade
+
+	/// Verdadeiro quando idade ou alguma escala ordinal (FCVC, NCP, CH2O, FAF, TUE) veio com casas decimais na origem, um indício de registro gerado sinteticamente.
+	column 'Valores Fracionados na Origem'
+		dataType: boolean
+		isHidden
+		lineageTag: 2982d742-0cdc-4381-9968-9d9c687899df
+		summarizeBy: none
+		sourceColumn: Valores Fracionados na Origem
+
+	/// Rótulo do histórico familiar para leitura em matrizes (Com histórico / Sem histórico).
+	column 'Grupo Histórico'
+		dataType: string
+		lineageTag: ffb79745-043c-424e-b78d-f8efbe50b743
+		summarizeBy: none
+		sourceColumn: Grupo Histórico
+		sortByColumn: 'Ordem Grupo Histórico'
+
+	column 'Ordem Grupo Histórico'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9f1b481e-b10a-456b-8e30-fd77662e93f3
+		summarizeBy: none
+		sourceColumn: Ordem Grupo Histórico
+
+	/// Rótulo do consumo frequente de calóricos para leitura em matrizes.
+	column 'Grupo Calóricos'
+		dataType: string
+		lineageTag: aaf1edc5-0522-4581-8658-ae3cfe5f117b
+		summarizeBy: none
+		sourceColumn: Grupo Calóricos
+		sortByColumn: 'Ordem Grupo Calóricos'
+
+	column 'Ordem Grupo Calóricos'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f480a7cc-88d1-4bf3-b719-d45f3985fd4e
+		summarizeBy: none
+		sourceColumn: Ordem Grupo Calóricos
+
+	/// Combinação de histórico familiar e consumo frequente de calóricos (4 perfis).
+	column 'Combinação Histórico e Calóricos'
+		dataType: string
+		lineageTag: 92a44985-a465-4f10-9345-ee03fe6ff37b
+		summarizeBy: none
+		sourceColumn: Combinação Histórico e Calóricos
+		sortByColumn: 'Ordem Combinação'
+
+	column 'Ordem Combinação'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 00e0d4ed-13b3-4db1-b87b-15323a05cbf1
+		summarizeBy: none
+		sourceColumn: Ordem Combinação
+
+	/// IMC arredondado para baixo (faixas de 1 ponto), eixo do histograma.
+	column 'Faixa de IMC'
+		dataType: int64
+		formatString: 0
+		lineageTag: c6915d82-033f-474b-b66e-72036cc88ba3
+		summarizeBy: none
+		sourceColumn: Faixa de IMC
+
+	/// Valor constante ("Todos"), usado como eixo oculto de barras de composição nos tooltips.
+	column Recorte
+		dataType: string
+		isHidden
+		lineageTag: 49823ba6-cfac-4f2d-a687-ebd8fdf40d38
+		summarizeBy: none
+		sourceColumn: Recorte
+
+	partition fRespondentes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(CaminhoDados & "Obesidade.csv"), [Delimiter = ";", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    // Conversão numérica com cultura en-US (o CSV usa ponto decimal); substitui a troca manual de "." por "," da V1
+				    TiposNumericos = Table.TransformColumnTypes(Cabecalhos, {{"Age", type number}, {"Height", type number}, {"Weight", type number}, {"FCVC", type number}, {"NCP", type number}, {"CH2O", type number}, {"FAF", type number}, {"TUE", type number}}, "en-US"),
+				    ComID = Table.AddIndexColumn(TiposNumericos, "ID Respondente", 1, 1, Int64.Type),
+				    // Sinaliza registros com idade ou escalas ordinais fracionadas (indício de dado sintético)
+				    ComFlag = Table.AddColumn(ComID, "Valores Fracionados na Origem", each List.AnyTrue(List.Transform({[Age], [FCVC], [NCP], [CH2O], [FAF], [TUE]}, (v) => v <> Number.Round(v, 0))), type logical),
+				    // Idade em anos completos (mesma regra da V1: parte inteira)
+				    IdadeInteira = Table.TransformColumns(ComFlag, {{"Age", each Number.RoundDown(_), Int64.Type}}),
+				    // Escalas ordinais arredondadas para o código mais próximo (mesmo resultado da V1)
+				    Ordinais = Table.TransformColumns(IdadeInteira, List.Transform({"FCVC", "NCP", "CH2O", "FAF", "TUE"}, (c) => {c, each Number.Round(_, 0, RoundingMode.ToEven), Int64.Type})),
+				    Frequencias = Table.ReplaceValue(Ordinais, "A vezes", "Às vezes", Replacer.ReplaceValue, {"CAEC", "CALC"}),
+				    Niveis = Table.TransformColumns(Frequencias, {{"Obesity", each Text.Replace(Text.Replace(_, "_", " "), " Level ", " Nível "), type text}}),
+				    Renomeadas = Table.RenameColumns(Niveis, {
+				        {"Gender", "Gênero"}, {"Age", "Idade"}, {"Height", "Altura (m)"}, {"Weight", "Peso (kg)"},
+				        {"family_history", "Histórico Familiar"}, {"FAVC", "Consumo Frequente de Calóricos"},
+				        {"FCVC", "Cód Vegetais"}, {"NCP", "Refeições Principais (nº)"}, {"CAEC", "Lanches entre Refeições"},
+				        {"SMOKE", "Fumante"}, {"CH2O", "Cód Água"}, {"SCC", "Monitora Calorias"},
+				        {"FAF", "Cód Atividade Física"}, {"TUE", "Cód Tempo de Telas"}, {"CALC", "Consumo de Álcool"},
+				        {"MTRANS", "Meio de Transporte"}, {"Obesity", "Nível de Obesidade"}
+				    }),
+				    TiposTexto = Table.TransformColumnTypes(Renomeadas, {{"Gênero", type text}, {"Histórico Familiar", type text}, {"Consumo Frequente de Calóricos", type text}, {"Lanches entre Refeições", type text}, {"Fumante", type text}, {"Monitora Calorias", type text}, {"Consumo de Álcool", type text}, {"Meio de Transporte", type text}}),
+				    ComIMC = Table.AddColumn(TiposTexto, "IMC", each [#"Peso (kg)"] / ([#"Altura (m)"] * [#"Altura (m)"]), type number),
+				    ComClasseOMS = Table.AddColumn(ComIMC, "Classe IMC (OMS)", each
+				        if [Idade] < 18 then "Não se aplica (menor de 18)"
+				        else if [IMC] < 18.5 then "Abaixo do peso"
+				        else if [IMC] < 25 then "Peso normal"
+				        else if [IMC] < 30 then "Sobrepeso"
+				        else if [IMC] < 35 then "Obesidade grau I"
+				        else if [IMC] < 40 then "Obesidade grau II"
+				        else "Obesidade grau III", type text),
+				    ComFaixa = Table.AddColumn(ComClasseOMS, "Faixa Etária", each
+				        if [Idade] < 18 then "Menor de 18"
+				        else if [Idade] <= 30 then "18 a 30"
+				        else if [Idade] <= 45 then "31 a 45"
+				        else if [Idade] <= 60 then "46 a 60"
+				        else "Acima de 60", type text),
+				    ComOrdemFaixa = Table.AddColumn(ComFaixa, "Ordem Faixa Etária", each
+				        if [Idade] < 18 then 1 else if [Idade] <= 30 then 2 else if [Idade] <= 45 then 3 else if [Idade] <= 60 then 4 else 5, Int64.Type),
+				    RotVegetais = Table.AddColumn(ComOrdemFaixa, "Consumo de Vegetais", each {"Raramente", "Às vezes", "Sempre"}{[Cód Vegetais] - 1}, type text),
+				    RotRefeicoes = Table.AddColumn(RotVegetais, "Refeições Principais", each {"1 refeição", "2 refeições", "3 refeições", "4 ou mais"}{[#"Refeições Principais (nº)"] - 1}, type text),
+				    RotAgua = Table.AddColumn(RotRefeicoes, "Consumo de Água", each {"Até 1 L", "De 1 a 2 L", "Mais de 2 L"}{[Cód Água] - 1}, type text),
+				    RotAtividade = Table.AddColumn(RotAgua, "Atividade Física", each {"Nenhuma", "Baixa", "Moderada", "Alta"}{[Cód Atividade Física]}, type text),
+				    RotTelas = Table.AddColumn(RotAtividade, "Tempo de Telas", each {"Baixo", "Moderado", "Alto"}{[Cód Tempo de Telas]}, type text),
+				    EscalaFrequencia = {"Não", "Às vezes", "Frequentemente", "Sempre"},
+				    CodLanches = Table.AddColumn(RotTelas, "Cód Lanches", each List.PositionOf(EscalaFrequencia, [Lanches entre Refeições]), Int64.Type),
+				    CodAlcool = Table.AddColumn(CodLanches, "Cód Álcool", each List.PositionOf(EscalaFrequencia, [Consumo de Álcool]), Int64.Type),
+				    GrupoHist = Table.AddColumn(CodAlcool, "Grupo Histórico", each if [Histórico Familiar] = "Sim" then "Com histórico" else "Sem histórico", type text),
+				    OrdemHist = Table.AddColumn(GrupoHist, "Ordem Grupo Histórico", each if [Histórico Familiar] = "Sim" then 1 else 2, Int64.Type),
+				    GrupoCal = Table.AddColumn(OrdemHist, "Grupo Calóricos", each if [Consumo Frequente de Calóricos] = "Sim" then "Consome calóricos" else "Não consome calóricos", type text),
+				    OrdemCal = Table.AddColumn(GrupoCal, "Ordem Grupo Calóricos", each if [Consumo Frequente de Calóricos] = "Sim" then 1 else 2, Int64.Type),
+				    Combinacao = Table.AddColumn(OrdemCal, "Combinação Histórico e Calóricos", each
+				        (if [Histórico Familiar] = "Sim" then "Com histórico" else "Sem histórico") & " + " & (if [Consumo Frequente de Calóricos] = "Sim" then "calóricos" else "sem calóricos"), type text),
+				    OrdemComb = Table.AddColumn(Combinacao, "Ordem Combinação", each [Ordem Grupo Histórico] * 10 + [Ordem Grupo Calóricos], Int64.Type),
+				    FaixaIMC = Table.AddColumn(OrdemComb, "Faixa de IMC", each Number.RoundDown([IMC]), Int64.Type),
+				    ComRecorte = Table.AddColumn(FaixaIMC, "Recorte", each "Todos", type text)
+				in
+				    ComRecorte
+
+	annotation PBI_ResultType = Table
+

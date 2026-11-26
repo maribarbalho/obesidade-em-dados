@@ -1,0 +1,651 @@
+/// Tabela de medidas do relatório. Pastas: 01 Base, 02 Prevalência, 03 Comparação, 04 Indicadores de Hábito, 05 Perfil do Nível, 06 Textos Dinâmicos, 07 Formatação, 08 Qualidade dos Dados.
+table _Medidas
+	lineageTag: d920b746-9768-4a60-ac58-12634db84373
+
+	/// Quantidade de respondentes (linhas de fRespondentes) no contexto atual. Equivale a Total_Pessoas da V1.
+	measure Respondentes = COUNTROWS(fRespondentes)
+		formatString: #,0
+		displayFolder: 01 Base
+		lineageTag: 3eaf47ac-eed7-4239-8774-8ba021d8b32f
+
+	/// Idade média em anos completos. Equivale a Media_Idade da V1.
+	measure 'Idade Média' = AVERAGE(fRespondentes[Idade])
+		formatString: 0.0
+		displayFolder: 01 Base
+		lineageTag: 5cff5bc6-f1f8-4cf9-bd8c-b647cebabf4c
+
+	/// Equivale a Mediana_Idade da V1.
+	measure 'Idade Mediana' = MEDIAN(fRespondentes[Idade])
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: 072fa52e-47a2-4b26-bb09-3bacce381eac
+
+	/// Equivale a Media_Altura da V1.
+	measure 'Altura Média (m)' = AVERAGE(fRespondentes[Altura (m)])
+		formatString: 0.00
+		displayFolder: 01 Base
+		lineageTag: 1566e2d3-c592-4572-8ba8-9192af00a7b1
+
+	/// Equivale a Mediana_Altura da V1.
+	measure 'Altura Mediana (m)' = MEDIAN(fRespondentes[Altura (m)])
+		formatString: 0.00
+		displayFolder: 01 Base
+		lineageTag: df934831-a5c5-4f8d-be1d-e0f26df4a7ca
+
+	/// Equivale a Media_Peso da V1.
+	measure 'Peso Médio (kg)' = AVERAGE(fRespondentes[Peso (kg)])
+		formatString: 0.0
+		displayFolder: 01 Base
+		lineageTag: 4eb1a6aa-402c-48be-a516-86394432c56f
+
+	/// Equivale a Mediana_Peso da V1.
+	measure 'Peso Mediano (kg)' = MEDIAN(fRespondentes[Peso (kg)])
+		formatString: 0.0
+		displayFolder: 01 Base
+		lineageTag: 7ea543c7-9702-4a2c-9d5a-95f284f0ce29
+
+	/// Média dos IMCs individuais (não é o IMC do peso médio). Equivale a Media_IMC da V1.
+	measure 'IMC Médio' = AVERAGE(fRespondentes[IMC])
+		formatString: 0.0
+		displayFolder: 01 Base
+		lineageTag: aacdb2b7-3bc0-42e8-b793-e73e4c297690
+
+	/// Equivale a Mediana_IMC da V1.
+	measure 'IMC Mediano' = MEDIAN(fRespondentes[IMC])
+		formatString: 0.0
+		displayFolder: 01 Base
+		lineageTag: 6b3b2312-484e-4268-927a-83821c304707
+
+	/// Número médio de refeições principais por dia (escala 1 a 4). Equivale a Media_Refeicoes da V1, agora com uma casa decimal.
+	measure 'Refeições Principais (média)' = AVERAGE(fRespondentes[Refeições Principais (nº)])
+		formatString: 0.0
+		displayFolder: 01 Base
+		lineageTag: 1d3a7735-1797-4bf8-b347-f9a764179f8b
+
+	/// Respondentes classificados em Obesidade Tipo I, II ou III.
+	measure 'Respondentes com Obesidade' = CALCULATE([Respondentes], KEEPFILTERS(dNivelObesidade[Grupo de Peso] = "Obesidade"))
+		formatString: #,0
+		displayFolder: 02 Prevalência
+		lineageTag: 3462b2c7-5ff3-4a31-9a6d-39b9be127f9f
+
+	/// Participação de respondentes com obesidade (Tipos I a III) no contexto atual. Atenção: a base tem classes balanceadas, então o valor não estima prevalência populacional.
+	measure '% Obesidade' = DIVIDE([Respondentes com Obesidade] + 0, [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Prevalência
+		lineageTag: 8db7ffb3-dee4-43e2-ba83-f7f11146471f
+
+	/// Respondentes com sobrepeso (Níveis I e II) ou obesidade (Tipos I a III).
+	measure 'Respondentes com Excesso de Peso' = CALCULATE([Respondentes], KEEPFILTERS(dNivelObesidade[Grupo de Peso] IN {"Sobrepeso", "Obesidade"}))
+		formatString: #,0
+		displayFolder: 02 Prevalência
+		lineageTag: 24d8c0a7-be9f-42ef-81c8-a7c4574f6b58
+
+	measure '% Excesso de Peso' = DIVIDE([Respondentes com Excesso de Peso], [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Prevalência
+		lineageTag: f3041ebf-a48a-4dc2-a8e9-be2dc40a5683
+
+	/// Participação no total visível do visual (respeita segmentações). Substitui o "Percentual do total geral" da V1.
+	measure '% do Total' = DIVIDE([Respondentes], CALCULATE([Respondentes], ALLSELECTED()))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Prevalência
+		lineageTag: 7ed2c67e-3bad-45b9-a32a-31ba26f1140d
+
+	/// % de obesidade de todos os respondentes do filtro atual (Gênero, Faixa Etária), ignorando o fator e a categoria analisados. É a linha de base das comparações.
+	measure '% Obesidade (Referência)' = CALCULATE([% Obesidade], REMOVEFILTERS(fRespostas), REMOVEFILTERS(dFator))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 Comparação
+		lineageTag: 7526862e-d3f9-444b-9808-fb617ddbcb45
+
+	/// Diferença, em pontos percentuais, entre o % de obesidade da categoria e a linha de base. Positivo indica mais obesidade que a referência.
+	measure 'Δ Obesidade (p.p.)' =
+			VAR _Atual = [% Obesidade]
+			VAR _Ref = [% Obesidade (Referência)]
+			RETURN
+			    IF ( NOT ISBLANK ( _Atual ), ( _Atual - _Ref ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 03 Comparação
+		lineageTag: ab75c58c-0e04-41af-8f8d-dab9bcc05448
+
+	measure 'IMC Médio (Referência)' = CALCULATE([IMC Médio], REMOVEFILTERS(fRespostas), REMOVEFILTERS(dFator))
+		formatString: 0.0
+		displayFolder: 03 Comparação
+		lineageTag: 7c13c196-7ba0-47e3-9454-91caae93c2ab
+
+	measure 'Δ IMC' =
+			VAR _Atual = [IMC Médio]
+			RETURN
+			    IF ( NOT ISBLANK ( _Atual ), _Atual - [IMC Médio (Referência)] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 03 Comparação
+		lineageTag: 228df17f-da48-481e-96f4-5a3d0cbe9874
+
+	/// Sinaliza categorias com menos de 30 respondentes, cujas diferenças são instáveis.
+	measure 'Alerta de Amostra' = IF ( [Respondentes] < 30, "n < 30", "" )
+		displayFolder: 03 Comparação
+		lineageTag: 74a65cce-b324-4b41-9473-543bcf18f9b3
+
+	measure '% Histórico Familiar' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Histórico Familiar] = "Sim"), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 523c6aef-9637-4473-b004-66c30f2c22bb
+
+	measure '% Obesidade | Com Histórico Familiar' = CALCULATE([% Obesidade], fRespondentes[Histórico Familiar] = "Sim")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 5f80c9cf-f212-4e20-9381-bd59baa84f96
+
+	measure '% Obesidade | Sem Histórico Familiar' = CALCULATE([% Obesidade], fRespondentes[Histórico Familiar] = "Não")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 1a333441-f516-4758-b23b-cb3c88c234dc
+
+	measure '% Consumo Frequente de Calóricos' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Consumo Frequente de Calóricos] = "Sim"), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 5e78ca65-442a-42f5-81a1-ee30af903f7f
+
+	measure '% Obesidade | Consome Calóricos' = CALCULATE([% Obesidade], fRespondentes[Consumo Frequente de Calóricos] = "Sim")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 17fcc51d-d8d5-4d48-b985-799562023979
+
+	measure '% Obesidade | Não Consome Calóricos' = CALCULATE([% Obesidade], fRespondentes[Consumo Frequente de Calóricos] = "Não")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: b46e1a1c-2413-4e76-b451-e6581a3a2897
+
+	measure '% Monitora Calorias' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Monitora Calorias] = "Sim"), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: d3e12de7-5ade-48b0-9263-d2bbac23f536
+
+	measure '% Obesidade | Monitora Calorias' = CALCULATE([% Obesidade], fRespondentes[Monitora Calorias] = "Sim")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 22dbe197-f570-4cb4-8f22-c9a51105bd3e
+
+	measure '% Obesidade | Não Monitora Calorias' = CALCULATE([% Obesidade], fRespondentes[Monitora Calorias] = "Não")
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 7a7a172e-3212-4606-9295-8d9081c9115c
+
+	/// Respondentes que comem vegetais "Sempre" (FCVC = 3).
+	measure '% Vegetais Sempre' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Cód Vegetais] = 3), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: b4788480-9ad8-44cc-9988-20c3105b9b39
+
+	/// Respondentes que bebem mais de 2 L de água por dia (CH2O = 3).
+	measure '% Água Mais de 2 L' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Cód Água] = 3), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: f97cb438-9ff9-4e21-b184-3565a2777d98
+
+	/// Respondentes sem atividade física (FAF = 0).
+	measure '% Sem Atividade Física' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Cód Atividade Física] = 0), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 5ab30473-9a7f-4993-931d-32467253dd30
+
+	measure '% Obesidade | Sem Atividade Física' = CALCULATE([% Obesidade], fRespondentes[Cód Atividade Física] = 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 68b04c69-d2b8-4df4-ba96-6c6541859a5a
+
+	/// Atividade física moderada ou alta (FAF 2 ou 3).
+	measure '% Obesidade | Atividade Moderada ou Alta' = CALCULATE([% Obesidade], fRespondentes[Cód Atividade Física] >= 2)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: e8beebb8-7393-41e9-bb5a-2459409c138a
+
+	/// Equivale a Fumantes_Pct da V1.
+	measure '% Fumantes' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Fumante] = "Sim"), [Respondentes], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: fb2b5fc8-4b50-4009-b1db-b0fe461f43dc
+
+	/// Respondentes que consomem álcool com qualquer frequência (Às vezes, Frequentemente ou Sempre).
+	measure '% Consome Álcool' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Cód Álcool] >= 1), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: e6b8730a-7d12-4db5-b0dc-8a22b764674b
+
+	/// Meio de transporte com mais respondentes no contexto. Em caso de empate, retorna o primeiro em ordem alfabética. Equivale a Transporte_Mais_Utilizado da V1.
+	measure 'Meio de Transporte Predominante' =
+			VAR _Contagem =
+			    ADDCOLUMNS ( VALUES ( fRespondentes[Meio de Transporte] ), "@Qtd", [Respondentes] )
+			VAR _Top =
+			    TOPN ( 1, _Contagem, [@Qtd], DESC, fRespondentes[Meio de Transporte], ASC )
+			RETURN
+			    MAXX ( _Top, fRespondentes[Meio de Transporte] )
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 7015c096-725f-4d31-a995-066267fe320f
+
+	measure '% Meio de Transporte Predominante' =
+			VAR _Modo = [Meio de Transporte Predominante]
+			RETURN
+			    DIVIDE ( CALCULATE ( [Respondentes], fRespondentes[Meio de Transporte] = _Modo ), [Respondentes] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 81ab7bf4-32f8-4f25-9856-f9670efdc9f3
+
+	measure '% Feminino' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Gênero] = "Feminino"), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 766d91d2-0319-4312-8731-c78192d18611
+
+	/// Dentro do recorte atual (ex.: um nível de obesidade), participação de cada categoria no seu fator.
+	measure '% na Categoria' = DIVIDE([Respondentes], CALCULATE([Respondentes], REMOVEFILTERS(fRespostas[Categoria], fRespostas[Ordem Categoria])))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05 Perfil do Nível
+		lineageTag: fc46b9f1-7324-45d9-b4e8-23a39d616ef0
+
+	/// A mesma participação calculada para todos os níveis de obesidade (base de comparação do drill-through).
+	measure '% na Categoria (Todos os Níveis)' = CALCULATE([% na Categoria], REMOVEFILTERS(dNivelObesidade))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05 Perfil do Nível
+		lineageTag: ddf99816-4a75-4367-99ee-f479c4370309
+
+	measure 'Δ Perfil vs Todos os Níveis (p.p.)' =
+			VAR _Nivel = [% na Categoria]
+			RETURN
+			    IF ( NOT ISBLANK ( _Nivel ), ( _Nivel - [% na Categoria (Todos os Níveis)] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 05 Perfil do Nível
+		lineageTag: f90172f9-35b4-4dfd-9274-dd16436531d7
+
+	measure 'Faixa de IMC' = FORMAT(MIN(fRespondentes[IMC]), "0.0") & " a " & FORMAT(MAX(fRespondentes[IMC]), "0.0")
+		displayFolder: 05 Perfil do Nível
+		lineageTag: a4c7c77d-5b84-43e3-bc34-8da6590c165d
+
+	measure 'Título Fator' = "% em obesidade por categoria · " & SELECTEDVALUE(dFator[Fator], "selecione um fator")
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: f9b01fb7-e7c5-48fc-a29d-49aee94aba8d
+
+	measure 'Título Composição' = "Composição por grupo de peso · " & SELECTEDVALUE(dFator[Fator], "selecione um fator")
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 1cbb6d6d-4997-4f0a-a82a-c53ee73b392f
+
+	measure 'Subtítulo Referência' = "Linha de base do filtro: " & FORMAT([% Obesidade (Referência)], "0.0%") & " em obesidade. Escuras: 2 p.p. ou mais acima; claras: 2 p.p. ou mais abaixo; cinza-claro: menos de 30 respondentes."
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 95024dec-8c26-4d0b-a744-99987cf1a95b
+
+	measure 'Subtítulo Pergunta' =
+			VAR _Codigo = SELECTEDVALUE ( dFator[Código Original] )
+			VAR _Pergunta = SELECTEDVALUE ( dFator[Pergunta Original] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Pergunta ), "Pergunta original (" & _Codigo & "): " & _Pergunta )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: c0b40c94-3d7e-4b9e-b886-22d2f9fd4938
+
+	/// Descreve a base e os filtros ativos de Gênero e Faixa Etária.
+	measure 'Contexto do Filtro' =
+			VAR _Genero =
+			    IF ( ISFILTERED ( fRespondentes[Gênero] ), " · " & CONCATENATEX ( VALUES ( fRespondentes[Gênero] ), fRespondentes[Gênero], ", " ) )
+			VAR _Faixa =
+			    IF ( ISFILTERED ( fRespondentes[Faixa Etária] ), " · " & CONCATENATEX ( SUMMARIZE ( fRespondentes, fRespondentes[Faixa Etária], fRespondentes[Ordem Faixa Etária] ), fRespondentes[Faixa Etária], ", ", fRespondentes[Ordem Faixa Etária], ASC ) )
+			RETURN
+			    FORMAT ( [Respondentes], "#,0" ) & " respondentes" & _Genero & _Faixa
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 555fab39-f9c3-4358-86a7-638c127df077
+
+	measure 'Título Perfil' = "Perfil do nível · " & SELECTEDVALUE(dNivelObesidade[Nível de Obesidade], "todos os níveis")
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 3fc48486-3d84-4224-8028-6b38f28d41b6
+
+	measure 'Sub KPI Obesidade' = "Tipos I a III · " & FORMAT([Respondentes com Obesidade], "#,0") & " pessoas"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: f30261a6-24ed-47dd-82b5-b51d4735b80e
+
+	measure 'Sub KPI Excesso de Peso' = "Sobrepeso + obesidade"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 1170d30b-1453-4105-a7d8-596e43b09e45
+
+	measure 'Sub KPI IMC' = "Mediana " & FORMAT([IMC Mediano], "0.0")
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 80e54a39-23ce-4205-a153-e34dda144c93
+
+	measure 'Sub KPI Histórico' = "Obesidade: " & FORMAT([% Obesidade | Com Histórico Familiar], "0%") & " com × " & FORMAT([% Obesidade | Sem Histórico Familiar], "0%") & " sem"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 40fd8daa-c452-4043-87c5-23af3e760ece
+
+	measure 'Sub KPI Calóricos' = "Obesidade: " & FORMAT([% Obesidade | Consome Calóricos], "0%") & " sim × " & FORMAT([% Obesidade | Não Consome Calóricos], "0%") & " não"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 3ad126f3-d952-449b-a3da-77e90dc5a2c1
+
+	measure 'Sub KPI Monitora' = "Obesidade: " & FORMAT([% Obesidade | Monitora Calorias], "0%") & " sim × " & FORMAT([% Obesidade | Não Monitora Calorias], "0%") & " não"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: ca513c0e-e22c-47a5-8cfe-e0ac29e0fc44
+
+	measure 'Sub KPI Sem Atividade' = "Obesidade: " & FORMAT([% Obesidade | Sem Atividade Física], "0%") & " × " & FORMAT([% Obesidade | Atividade Moderada ou Alta], "0%") & " ativos"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 2f4ef893-e7a2-4b64-a453-8e070be1dd56
+
+	measure 'Sub KPI Transporte' = FORMAT([% Meio de Transporte Predominante], "0%") & " dos respondentes"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: ae8b43f3-e2e4-47f1-a8cb-604d9ab55ef9
+
+	measure 'Sub KPI Respondentes' = "Idade média " & FORMAT([Idade Média], "0") & " · " & FORMAT([% Feminino], "0%") & " mulheres"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: c2881f10-1e79-4fc8-8692-9f5ecb27b780
+
+	measure 'Sub KPI Fumantes' = FORMAT(CALCULATE([Respondentes], fRespondentes[Fumante] = "Sim"), "#,0") & " pessoas · grupo pequeno"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 551fbad1-9113-4301-a29e-eb7a1c55436e
+
+	measure 'Nível Selecionado' = SELECTEDVALUE(dNivelObesidade[Nível de Obesidade], "Vários níveis")
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: c6c3ee75-630c-42cf-bbc9-2ec49b232ea0
+
+	measure 'Sub KPI IMC Nível' = "Faixa " & [Faixa de IMC]
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 76748059-56d2-4a5f-8c55-20661b4367a2
+
+	/// Participação no total de respondentes, ignorando o filtro de nível (usada no drill-through e no tooltip).
+	measure '% da Base' = DIVIDE([Respondentes], CALCULATE([Respondentes], REMOVEFILTERS(dNivelObesidade)))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Prevalência
+		lineageTag: e60879bd-72b3-490a-a72f-c52dd5e5098f
+
+	/// % de obesidade exibido só quando a célula tem 30+ respondentes (evita conclusões sobre grupos pequenos).
+	measure '% Obesidade (n ≥ 30)' = IF ( [Respondentes] >= 30, [% Obesidade] )
+		formatString: 0%;-0%;0%
+		displayFolder: 03 Comparação
+		lineageTag: 892235ff-d7ca-405b-aed9-e4037c57dba8
+
+	/// Na matriz Categoria x Nível: participação dos respondentes da categoria em cada nível (soma 100% na linha).
+	measure '% da Categoria no Nível' = DIVIDE ( [Respondentes], CALCULATE ( [Respondentes], REMOVEFILTERS ( dNivelObesidade ) ) )
+		formatString: 0%;-0%;0%
+		displayFolder: 03 Comparação
+		lineageTag: dfeb5e20-7542-4111-bd2a-5132beb42fd8
+
+	measure '% Obesidade | Histórico e Calóricos' = CALCULATE ( [% Obesidade], fRespondentes[Histórico Familiar] = "Sim", fRespondentes[Consumo Frequente de Calóricos] = "Sim" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: d8aadb27-7399-4be7-9040-584ccbe09ad4
+
+	measure '% Obesidade | Histórico sem Calóricos' = CALCULATE ( [% Obesidade], fRespondentes[Histórico Familiar] = "Sim", fRespondentes[Consumo Frequente de Calóricos] = "Não" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: f3004bdc-3af8-4a8d-a0a2-5b8ba2fff72f
+
+	measure '% Obesidade | Histórico, Calóricos e Sem Atividade' = CALCULATE ( [% Obesidade], fRespondentes[Histórico Familiar] = "Sim", fRespondentes[Consumo Frequente de Calóricos] = "Sim", fRespondentes[Cód Atividade Física] = 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Indicadores de Hábito
+		lineageTag: 9bd84559-e3b3-4ee3-baaf-02ca2a3cc008
+
+	measure 'Sub n Histórico e Calóricos' = "n = " & FORMAT ( CALCULATE ( [Respondentes], fRespondentes[Histórico Familiar] = "Sim", fRespondentes[Consumo Frequente de Calóricos] = "Sim" ), "#,0" ) & " respondentes"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 526d7e3f-235a-4b19-946f-201d069d4775
+
+	measure 'Sub n Histórico sem Calóricos' = "n = " & FORMAT ( CALCULATE ( [Respondentes], fRespondentes[Histórico Familiar] = "Sim", fRespondentes[Consumo Frequente de Calóricos] = "Não" ), "#,0" ) & " respondentes"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: ebc7af30-3506-457f-9b91-91ad37959ca8
+
+	measure 'Sub n Sem Histórico' = "n = " & FORMAT ( CALCULATE ( [Respondentes], fRespondentes[Histórico Familiar] = "Não" ), "#,0" ) & " respondentes"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: ca9c526f-c493-41ad-8252-20dc719ae6df
+
+	measure 'Sub n Histórico, Calóricos e Sem Atividade' = "n = " & FORMAT ( CALCULATE ( [Respondentes], fRespondentes[Histórico Familiar] = "Sim", fRespondentes[Consumo Frequente de Calóricos] = "Sim", fRespondentes[Cód Atividade Física] = 0 ), "#,0" ) & " respondentes"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 38e994b6-4af4-4031-8aad-3caa5a3fce76
+
+	/// Leitura automática do fator selecionado: categoria com mais e com menos obesidade, distância e alerta de amostra.
+	measure 'Leitura do Fator' =
+			VAR _Fator = SELECTEDVALUE ( dFator[Fator] )
+			VAR _Ref = [% Obesidade (Referência)]
+			VAR _Maior = [Maior Obesidade em]
+			VAR _Menor = [Menor Obesidade em]
+			VAR _Amp = [Amplitude de Obesidade (p.p.)]
+			VAR _Pequenas =
+			    COUNTROWS ( FILTER ( ADDCOLUMNS ( VALUES ( fRespostas[Categoria] ), "@n", [Respondentes] ), [@n] < 30 ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _Fator ),
+			        "Em " & LOWER ( _Fator ) & ", a obesidade vai de " & _Menor & " a " & _Maior
+			            & ": diferença de " & FORMAT ( _Amp, "0" ) & " p.p. A linha de base do filtro é " & FORMAT ( _Ref, "0%" ) & "."
+			            & IF ( _Pequenas > 0, " " & _Pequenas & " categoria(s) com menos de 30 respondentes ficaram fora da comparação.", "" )
+			    )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 5da59847-7bfa-48a4-8b51-f31d8a56098c
+
+	measure 'Título Tooltip Categoria' = SELECTEDVALUE ( dFator[Fator] ) & " · " & SELECTEDVALUE ( fRespostas[Categoria] )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 122de5f0-b19d-488f-b007-b9f0a4bfb2d4
+
+	measure 'Título Tooltip Combinação' =
+			VAR _H = SELECTEDVALUE ( fRespondentes[Grupo Histórico] )
+			VAR _C = SELECTEDVALUE ( fRespondentes[Grupo Calóricos] )
+			VAR _A = SELECTEDVALUE ( fRespondentes[Atividade Física] )
+			VAR _Partes = FILTER ( { _H, _C, IF ( NOT ISBLANK ( _A ), "atividade " & LOWER ( _A ) ) }, NOT ISBLANK ( [Value] ) )
+			RETURN
+			    CONCATENATEX ( _Partes, [Value], " · " )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: f996aac4-e079-4e4b-b76a-4ea7182ac952
+
+	measure 'Aviso Tooltip' = IF ( [Respondentes] < 30, "Amostra pequena (n < 30): leia com cautela.", "Comparado a todos os respondentes do filtro atual." )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 05a7d713-d6e5-475d-bbd5-7c8bfbf70dd8
+
+	measure 'Δ Obesidade (texto)' =
+			VAR _D = [Δ Obesidade (p.p.)]
+			RETURN
+			    IF ( NOT ISBLANK ( _D ), FORMAT ( _D, "+0.0;-0.0;0.0" ) & " p.p." )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: fbc853d7-523d-423b-8fb1-e8c162ddb7b0
+
+	/// Escala sequencial terracota para % de obesidade em matrizes.
+	measure 'Cor Calor Obesidade' =
+			VAR _P = [% Obesidade (n ≥ 30)]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _P ), "#FFFFFF", _P < 0.10, "#F3F7F7", _P < 0.25, "#DCE8E8", _P < 0.40, "#BFD5D6", _P < 0.55, "#7AA6A9", _P < 0.65, "#3A787D", "#163E44" )
+		displayFolder: 07 Formatação
+		lineageTag: 4cda9cf9-e69c-4829-93a1-a2f2ddb9a1e6
+
+	measure 'Cor Texto Calor Obesidade' = IF ( [% Obesidade (n ≥ 30)] >= 0.55, "#FFFFFF", "#14272E" )
+		displayFolder: 07 Formatação
+		lineageTag: 1c493071-2f0d-47a0-8bd7-4070c7654de7
+
+	/// Escala sequencial verde-petróleo para a matriz Categoria x Nível.
+	measure 'Cor Calor Participação' =
+			VAR _P = [% da Categoria no Nível (n ≥ 30)]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _P ), "#FFFFFF", _P < 0.05, "#F3F7F7", _P < 0.10, "#DCE8E8", _P < 0.20, "#BFD5D6", _P < 0.30, "#7AA6A9", _P < 0.45, "#3A787D", "#163E44" )
+		displayFolder: 07 Formatação
+		lineageTag: 54bb3b9c-ddf5-486a-8cb6-da8fdf186daf
+
+	measure 'Cor Texto Calor Participação' = IF ( [% da Categoria no Nível (n ≥ 30)] >= 0.30, "#FFFFFF", "#14272E" )
+		displayFolder: 07 Formatação
+		lineageTag: e8da18fd-5e7d-4b79-a295-4fe74ef75af7
+
+	/// Cor fixa por gênero nos tooltips (identidade, não magnitude).
+	measure 'Cor Gênero' = IF ( SELECTEDVALUE ( fRespondentes[Gênero] ) = "Feminino", "#163E44", "#7AA6A9" )
+		displayFolder: 07 Formatação
+		lineageTag: 8a7ebecc-8bf5-4e99-961b-ababc709f6df
+
+	/// Participação no total de 2.111 respondentes, ignorando todos os filtros (usada nos tooltips).
+	measure '% da Base Total' = DIVIDE ( [Respondentes], CALCULATE ( [Respondentes], REMOVEFILTERS ( fRespondentes ), REMOVEFILTERS ( dNivelObesidade ), REMOVEFILTERS ( fRespostas ), REMOVEFILTERS ( dFator ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Prevalência
+		lineageTag: 7a460244-6ba0-428c-966c-0a08fc7cda93
+
+	/// Título do tooltip genérico: descreve o recorte sob o mouse (nível ou grupo, faixa de IMC, gênero, faixa etária, histórico).
+	measure 'Título Tooltip Recorte' =
+			VAR _N = IF ( HASONEVALUE ( dNivelObesidade[Nível de Obesidade] ), SELECTEDVALUE ( dNivelObesidade[Nível de Obesidade] ), SELECTEDVALUE ( dNivelObesidade[Grupo de Peso] ) )
+			VAR _I = IF ( HASONEVALUE ( fRespondentes[Faixa de IMC] ), "IMC " & SELECTEDVALUE ( fRespondentes[Faixa de IMC] ) & " a " & ( SELECTEDVALUE ( fRespondentes[Faixa de IMC] ) + 1 ) )
+			VAR _G = SELECTEDVALUE ( fRespondentes[Gênero] )
+			VAR _F = IF ( HASONEVALUE ( fRespondentes[Faixa Etária] ), "idade " & SELECTEDVALUE ( fRespondentes[Faixa Etária] ) )
+			VAR _H = IF ( HASONEVALUE ( fRespondentes[Histórico Familiar] ), IF ( SELECTEDVALUE ( fRespondentes[Histórico Familiar] ) = "Sim", "com histórico familiar", "sem histórico familiar" ) )
+			VAR _Partes = FILTER ( { _N, _I, _G, _F, _H }, NOT ISBLANK ( [Value] ) )
+			RETURN
+			    IF ( COUNTROWS ( _Partes ) = 0, "Todos os respondentes", CONCATENATEX ( _Partes, [Value], " · " ) )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: c362d116-6781-4f4a-9abf-fe6e5ae3a02b
+
+	measure 'Título Tooltip Célula' = SELECTEDVALUE ( fRespostas[Categoria] ) & " · " & SELECTEDVALUE ( dNivelObesidade[Nível de Obesidade] )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: cd43a3e4-dc9c-48ae-822c-33ec54b39391
+
+	measure 'Título Tooltip Fator' = SELECTEDVALUE ( dFator[Fator] )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 7368cfa9-6ac7-48ff-99ff-245d29b8fcab
+
+	measure 'Pergunta Tooltip Fator' = SELECTEDVALUE ( dFator[Código Original] ) & " · " & SELECTEDVALUE ( dFator[Pergunta Original] )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 6e45ce37-1333-40d0-be8f-40f59b72bcee
+
+	/// Cor de texto da diferença vs. linha de base (escuro acima, cinza abaixo).
+	measure 'Cor Δ Texto' =
+			VAR _D = [Δ Obesidade (p.p.)]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _D ), "#7C8A91", _D >= 2, "#163E44", _D <= -2, "#7C8A91", "#55666E" )
+		displayFolder: 07 Formatação
+		lineageTag: 9d2517a1-95e3-483b-bf09-253b36725b4b
+
+	/// Cor do grupo de peso do nível no contexto (formatação condicional de barras).
+	measure 'Cor Grupo de Peso' = SELECTEDVALUE(dNivelObesidade[Cor Grupo], "#7AA6A9")
+		displayFolder: 07 Formatação
+		lineageTag: 6fc8cbad-a5a4-4444-b6a5-74e5313f5741
+
+	/// Terracota se a categoria está 2 p.p. ou mais acima da referência, verde-petróleo se 2 p.p. ou mais abaixo, cinza no intervalo neutro.
+	measure 'Cor Δ Obesidade' =
+			VAR _D = [Δ Obesidade (p.p.)]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _D ), "#A7B4B8", [Respondentes] < 30, "#DDE3E6", _D >= 2, "#163E44", _D <= -2, "#BFD5D6", "#A7B4B8" )
+		displayFolder: 07 Formatação
+		lineageTag: 96aac2f7-291c-4b69-b59a-eca510d6c520
+
+	measure 'Cor Δ Perfil' =
+			VAR _D = [Δ Perfil vs Todos os Níveis (p.p.)]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _D ), "#7C8A91", _D >= 5, "#163E44", _D <= -5, "#8A9AA0", "#55666E" )
+		displayFolder: 07 Formatação
+		lineageTag: fe8de0bd-d2e6-40e7-850d-b78c9b08c65c
+
+	/// Por fator: diferença, em p.p., entre a categoria com MAIS e a com MENOS obesidade, considerando só categorias com 30+ respondentes. Mede o quanto o fator separa os grupos, não a direção.
+	measure 'Amplitude de Obesidade (p.p.)' =
+			VAR _Categorias =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( fRespostas[Categoria] ), "@n", [Respondentes], "@p", [% Obesidade] ),
+			        [@n] >= 30
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _Categorias ) >= 2, ( MAXX ( _Categorias, [@p] ) - MINX ( _Categorias, [@p] ) ) * 100 )
+		formatString: 0.0
+		displayFolder: 03 Comparação
+		lineageTag: c9fbbc01-2e64-4695-bef7-bd9805e67100
+
+	/// Categoria do fator com maior % de obesidade (entre categorias com 30+ respondentes).
+	measure 'Maior Obesidade em' =
+			VAR _Categorias =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( fRespostas[Categoria] ), "@n", [Respondentes], "@p", [% Obesidade] ),
+			        [@n] >= 30
+			    )
+			VAR _Top = TOPN ( 1, _Categorias, [@p], DESC, fRespostas[Categoria], ASC )
+			RETURN
+			    MAXX ( _Top, fRespostas[Categoria] & " (" & FORMAT ( [@p], "0%" ) & ")" )
+		displayFolder: 03 Comparação
+		lineageTag: 4feb13f6-3f91-4add-8078-c939b3e1842b
+
+	/// Categoria do fator com menor % de obesidade (entre categorias com 30+ respondentes).
+	measure 'Menor Obesidade em' =
+			VAR _Categorias =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( fRespostas[Categoria] ), "@n", [Respondentes], "@p", [% Obesidade] ),
+			        [@n] >= 30
+			    )
+			VAR _Top = TOPN ( 1, _Categorias, [@p], ASC, fRespostas[Categoria], ASC )
+			RETURN
+			    MAXX ( _Top, fRespostas[Categoria] & " (" & FORMAT ( [@p], "0%" ) & ")" )
+		displayFolder: 03 Comparação
+		lineageTag: 88f67ec8-1e9e-4bf3-8ee8-edff49e3f38d
+
+	/// Barra horizontal em SVG proporcional à amplitude (escala fixa de 0 a 60 p.p.) para a tabela de ranking de fatores.
+	measure 'SVG Amplitude' =
+			VAR _A = [Amplitude de Obesidade (p.p.)]
+			VAR _Largura = MIN ( _A, 60 ) / 60 * 116
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _A ),
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'>"
+			            & "<rect x='2' y='6' width='116' height='8' rx='4' fill='%23EEF1F3'/>"
+			            & "<rect x='2' y='6' width='" & FORMAT ( MAX ( _Largura, 2 ), "0.0", "en-US" ) & "' height='8' rx='4' fill='%23163E44'/></svg>"
+			    )
+		displayFolder: 07 Formatação
+		lineageTag: 659860ba-c960-493f-a02b-43681ee256c6
+		dataCategory: ImageUrl
+
+	/// Participação de registros cuja idade ou escala ordinal veio fracionada na origem (indício de geração sintética).
+	measure '% Registros com Valores Fracionados' = DIVIDE(CALCULATE([Respondentes], fRespondentes[Valores Fracionados na Origem] = TRUE()), [Respondentes])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 08 Qualidade dos Dados
+		lineageTag: c6037a7f-dc2f-4011-92bb-1e4da0c375a4
+
+	/// Entre adultos (18+), participação dos registros cujo rótulo "Nível de Obesidade" coincide com a classe de IMC da OMS calculada a partir de peso e altura.
+	measure '% Rótulo Consistente com IMC (adultos)' =
+			VAR _Adultos = FILTER ( fRespondentes, fRespondentes[Idade] >= 18 )
+			VAR _Consistentes =
+			    COUNTROWS ( FILTER ( _Adultos, fRespondentes[Classe IMC (OMS)] = RELATED ( dNivelObesidade[Classe OMS Equivalente] ) ) )
+			RETURN
+			    DIVIDE ( _Consistentes, COUNTROWS ( _Adultos ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 08 Qualidade dos Dados
+		lineageTag: a5e3f55b-e7e3-431d-86a3-aaece7984108
+
+	measure 'Respondentes Menores de 18' = CALCULATE([Respondentes], fRespondentes[Idade] < 18)
+		formatString: #,0
+		displayFolder: 08 Qualidade dos Dados
+		lineageTag: 36003970-45fd-4597-977c-73f85557cee6
+
+	/// Mapa de calor: participação da categoria no nível, oculta quando a categoria tem menos de 30 respondentes.
+	measure '% da Categoria no Nível (n ≥ 30)' =
+			VAR _N = CALCULATE ( [Respondentes], REMOVEFILTERS ( dNivelObesidade ) )
+			RETURN
+			    IF ( _N >= 30, [% da Categoria no Nível] )
+		formatString: 0%;-0%;0%
+		displayFolder: 03 Comparação
+		lineageTag: 29d2c0cf-3979-4a39-97c0-f00980124de6
+
+	/// % de obesidade exibido só para grupos com 10+ respondentes (gráfico de faixa etária).
+	measure '% Obesidade (n ≥ 10)' = IF ( [Respondentes] >= 10, [% Obesidade] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 Comparação
+		lineageTag: ee0c9bc2-b1d9-4506-af8d-1bd219d90cb7
+
+	measure 'Sub KPI Vegetais' = "Responderam “sempre”"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: d1d7fb66-12cd-4a1a-85bc-2ba512f08739
+
+	measure 'Sub KPI Refeições' = "Média · escala de 1 a 4"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: 492a5521-6951-4368-bfe5-f61e8f28f56c
+
+	measure 'Sub KPI Álcool' = "Com qualquer frequência"
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: fee78f15-6146-4704-a82f-44a8cfb47e0c
+
+	/// Subtítulo do KPI de respondentes nas páginas de fator: descreve os filtros ativos.
+	measure 'Sub KPI Filtros' =
+			VAR _G = IF ( ISFILTERED ( fRespondentes[Gênero] ), CONCATENATEX ( VALUES ( fRespondentes[Gênero] ), fRespondentes[Gênero], ", " ) )
+			VAR _F = IF ( ISFILTERED ( fRespondentes[Faixa Etária] ), CONCATENATEX ( VALUES ( fRespondentes[Faixa Etária] ), fRespondentes[Faixa Etária], ", " ) )
+			VAR _Partes = FILTER ( { _G, _F }, NOT ISBLANK ( [Value] ) )
+			RETURN
+			    IF ( COUNTROWS ( _Partes ) = 0, "Base completa · sem filtros", "Filtro: " & CONCATENATEX ( _Partes, [Value], " · " ) )
+		displayFolder: 06 Textos Dinâmicos
+		lineageTag: ef28f1c8-bd39-468a-bc09-69f80b0e4961
+
+	column Valor
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79e1cea7-c596-4c9c-b979-5d5f593f9d6c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Valor]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW("Valor", BLANK())
+

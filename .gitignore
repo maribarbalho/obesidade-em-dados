@@ -1,0 +1,12 @@
+# Power BI: arquivos locais do Desktop
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Cópia de leitura da V1 (binário)
+_origem/
+
+# Python
+__pycache__/
+
+# Notas pessoais de divulgação (não publicar)
+docs/04-portfolio.md

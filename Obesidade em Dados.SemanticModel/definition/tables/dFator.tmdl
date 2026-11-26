@@ -1,0 +1,83 @@
+/// Dicionário dos 12 fatores analisados: código original, tema, pergunta do questionário e escala.
+table dFator
+	lineageTag: 1ea6b43f-9bb0-46e7-8436-69631a8ba480
+
+	column Fator
+		dataType: string
+		lineageTag: a2473a3d-ade1-45ac-974a-3412471f2e1d
+		summarizeBy: none
+		sourceColumn: Fator
+		sortByColumn: 'Ordem Fator'
+
+	/// Nome da variável no arquivo original (ex.: FAVC, FAF).
+	column 'Código Original'
+		dataType: string
+		lineageTag: d60ba8cb-ce1b-40c5-bcc6-573e5005793a
+		summarizeBy: none
+		sourceColumn: Código Original
+
+	/// Perfil, Alimentação ou Estilo de vida.
+	column Tema
+		dataType: string
+		lineageTag: 373bd84c-8abc-4b42-a5e2-709402969a3f
+		summarizeBy: none
+		sourceColumn: Tema
+
+	column 'Pergunta Original'
+		dataType: string
+		lineageTag: 88e2a5f8-27db-424f-a06a-3ee2612da300
+		summarizeBy: none
+		sourceColumn: Pergunta Original
+
+	column Escala
+		dataType: string
+		lineageTag: 9bf521a7-546d-415c-8ea7-bea31e467824
+		summarizeBy: none
+		sourceColumn: Escala
+
+	column 'Ordem Fator'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90308180-fd02-48d5-976d-51aa76030dd3
+		summarizeBy: none
+		sourceColumn: Ordem Fator
+
+	/// Rótulo curto do fator, usado nos botões do seletor de fator.
+	column 'Fator Curto'
+		dataType: string
+		lineageTag: 6152ca4a-11fc-4a7d-a267-f67698053ba8
+		summarizeBy: none
+		sourceColumn: Fator Curto
+		sortByColumn: 'Ordem Fator'
+
+	partition dFator = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(
+				        type table [Fator = text, #"Código Original" = text, Tema = text, #"Pergunta Original" = text, Escala = text, #"Ordem Fator" = Int64.Type],
+				        {
+				            {"Histórico Familiar", "family_history", "Perfil", "Algum membro da família sofreu ou sofre de excesso de peso?", "Sim / Não", 1},
+				            {"Consumo Frequente de Calóricos", "FAVC", "Alimentação", "Você come alimentos altamente calóricos com frequência?", "Sim / Não", 2},
+				            {"Consumo de Vegetais", "FCVC", "Alimentação", "Você costuma comer vegetais nas suas refeições?", "Ordinal 1 a 3: Raramente, Às vezes, Sempre", 3},
+				            {"Refeições Principais", "NCP", "Alimentação", "Quantas refeições principais você faz diariamente?", "1 a 4 refeições", 4},
+				            {"Lanches entre Refeições", "CAEC", "Alimentação", "Você come alguma coisa entre as refeições?", "Não, Às vezes, Frequentemente, Sempre", 5},
+				            {"Consumo de Água", "CH2O", "Alimentação", "Quanta água você bebe diariamente?", "Ordinal 1 a 3: Até 1 L, De 1 a 2 L, Mais de 2 L", 6},
+				            {"Monitora Calorias", "SCC", "Alimentação", "Você monitora as calorias que ingere diariamente?", "Sim / Não", 7},
+				            {"Atividade Física", "FAF", "Estilo de vida", "Com que frequência você pratica atividade física?", "Ordinal 0 a 3: Nenhuma, Baixa, Moderada, Alta", 8},
+				            {"Tempo de Telas", "TUE", "Estilo de vida", "Quanto tempo você usa dispositivos tecnológicos como celular, videogame, televisão, computador e outros?", "Ordinal 0 a 2: Baixo, Moderado, Alto", 9},
+				            {"Consumo de Álcool", "CALC", "Estilo de vida", "Com que frequência você bebe álcool?", "Não, Às vezes, Frequentemente, Sempre", 10},
+				            {"Fumante", "SMOKE", "Estilo de vida", "Você fuma?", "Sim / Não", 11},
+				            {"Meio de Transporte", "MTRANS", "Estilo de vida", "Qual meio de transporte você costuma usar?", "Caminhada, Bicicleta, Motocicleta, Transporte Público, Automóvel", 12}
+				        }
+				    ),
+				    Curtos = [#"Histórico Familiar" = "Histórico familiar", #"Consumo Frequente de Calóricos" = "Calóricos", #"Consumo de Vegetais" = "Vegetais",
+				        #"Refeições Principais" = "Refeições", #"Lanches entre Refeições" = "Lanches", #"Consumo de Água" = "Água", #"Monitora Calorias" = "Monitora calorias",
+				        #"Atividade Física" = "Atividade física", #"Tempo de Telas" = "Telas", #"Consumo de Álcool" = "Álcool", Fumante = "Fumo", #"Meio de Transporte" = "Transporte"],
+				    ComCurto = Table.AddColumn(Fonte, "Fator Curto", each Record.FieldOrDefault(Curtos, [Fator], [Fator]), type text)
+				in
+				    ComCurto
+
+	annotation PBI_ResultType = Table
+

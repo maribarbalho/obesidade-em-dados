@@ -1,0 +1,52 @@
+/// Respostas em formato longo (uma linha por respondente x fator, 12 fatores). Permite comparar qualquer fator com o mesmo visual e as mesmas medidas. Derivada de fRespondentes no Power Query.
+table fRespostas
+	lineageTag: 1d45f705-2d68-4354-bc22-5411407cca5b
+
+	column 'ID Respondente'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ea5dab5b-ea8c-4fd6-b64c-b995378e00cb
+		summarizeBy: none
+		sourceColumn: ID Respondente
+
+	/// Nome do fator (chave para dFator).
+	column Fator
+		dataType: string
+		isHidden
+		lineageTag: 046d2e40-31c1-482b-8ea6-1f4cc4d291b1
+		summarizeBy: none
+		sourceColumn: Fator
+
+	/// Categoria de resposta do fator (ex.: Sim, Não, Às vezes, Nenhuma, Alta).
+	column Categoria
+		dataType: string
+		lineageTag: 9fd9d525-103e-44cc-9429-b61b4d6c069b
+		summarizeBy: none
+		sourceColumn: Categoria
+		sortByColumn: 'Ordem Categoria'
+
+	column 'Ordem Categoria'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 312c1f9b-0bc1-4e00-9dbf-c2c313117484
+		summarizeBy: none
+		sourceColumn: Ordem Categoria
+
+	partition fRespostas = m
+		mode: import
+		source =
+				let
+				    Fonte = fRespondentes,
+				    Fatores = Table.SelectColumns(Fonte, {"ID Respondente", "Histórico Familiar", "Consumo Frequente de Calóricos", "Consumo de Vegetais", "Refeições Principais", "Lanches entre Refeições", "Consumo de Água", "Monitora Calorias", "Atividade Física", "Tempo de Telas", "Consumo de Álcool", "Fumante", "Meio de Transporte"}),
+				    Despivotado = Table.UnpivotOtherColumns(Fatores, {"ID Respondente"}, "Fator", "Categoria"),
+				    // Ordem única por rótulo, válida para todos os fatores (necessária para "Classificar por coluna")
+				    OrdemGlobal = {"Não", "Raramente", "Às vezes", "Frequentemente", "Sempre", "Sim", "1 refeição", "2 refeições", "3 refeições", "4 ou mais", "Até 1 L", "De 1 a 2 L", "Mais de 2 L", "Nenhuma", "Baixa", "Moderada", "Alta", "Baixo", "Moderado", "Alto", "Caminhada", "Bicicleta", "Motocicleta", "Transporte Público", "Automóvel"},
+				    ComOrdem = Table.AddColumn(Despivotado, "Ordem Categoria", each let p = List.PositionOf(OrdemGlobal, [Categoria]) in if p < 0 then 999 else p + 1, Int64.Type),
+				    Tipos = Table.TransformColumnTypes(ComOrdem, {{"Fator", type text}, {"Categoria", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

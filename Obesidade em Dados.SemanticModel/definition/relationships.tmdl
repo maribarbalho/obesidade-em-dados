@@ -1,0 +1,13 @@
+relationship rel_Respondentes_Nivel
+	fromColumn: fRespondentes.'Nível de Obesidade'
+	toColumn: dNivelObesidade.'Nível de Obesidade'
+
+relationship rel_Respostas_Respondentes
+	crossFilteringBehavior: bothDirections
+	fromColumn: fRespostas.'ID Respondente'
+	toColumn: fRespondentes.'ID Respondente'
+
+relationship rel_Respostas_Fator
+	fromColumn: fRespostas.Fator
+	toColumn: dFator.Fator
+

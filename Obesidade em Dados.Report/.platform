@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Obesidade em Dados"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8c1f2a77-3b6d-4e0a-9d52-6a1e0f4b9c21"
+  }
+}

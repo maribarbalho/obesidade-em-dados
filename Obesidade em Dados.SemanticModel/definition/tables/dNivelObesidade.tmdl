@@ -1,0 +1,80 @@
+/// Dimensão dos 7 níveis de obesidade da base, com ordem clínica, grupo de peso (4 grupos), cor do design system e classe de IMC da OMS equivalente.
+table dNivelObesidade
+	lineageTag: 55c6a1c3-fc5c-48d9-b00e-36b87846c6d1
+
+	column 'Nível de Obesidade'
+		dataType: string
+		lineageTag: e7744921-cd93-462f-bae5-162f3dee361a
+		summarizeBy: none
+		sourceColumn: Nível de Obesidade
+		sortByColumn: 'Ordem Nível'
+
+	column 'Ordem Nível'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff1ffac3-05cd-4014-b23d-6d0243684106
+		summarizeBy: none
+		sourceColumn: Ordem Nível
+
+	/// Agrupamento em 4 grupos: Abaixo do peso, Peso normal, Sobrepeso, Obesidade.
+	column 'Grupo de Peso'
+		dataType: string
+		lineageTag: be972397-4ac2-4950-843f-d09bb5bdaa66
+		summarizeBy: none
+		sourceColumn: Grupo de Peso
+		sortByColumn: 'Ordem Grupo'
+
+	column 'Ordem Grupo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e7c7a38-9e42-49f6-9928-cc44da21ed62
+		summarizeBy: none
+		sourceColumn: Ordem Grupo
+
+	/// Cor HEX do grupo no design system (usada em formatação condicional).
+	column 'Cor Grupo'
+		dataType: string
+		isHidden
+		lineageTag: 1e2bc379-39a9-40e8-85ce-894b81348841
+		summarizeBy: none
+		sourceColumn: Cor Grupo
+
+	/// Classe de IMC da OMS que corresponde ao rótulo, usada na checagem de consistência.
+	column 'Classe OMS Equivalente'
+		dataType: string
+		isHidden
+		lineageTag: 741e609d-a717-4832-b63b-e5413180bf1c
+		summarizeBy: none
+		sourceColumn: Classe OMS Equivalente
+
+	/// Rótulo curto do nível para cabeçalhos de matriz.
+	column 'Nível Curto'
+		dataType: string
+		lineageTag: a085c1bf-9850-4917-8468-b67b373c7ab0
+		summarizeBy: none
+		sourceColumn: Nível Curto
+		sortByColumn: 'Ordem Nível'
+
+	partition dNivelObesidade = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(
+				        type table [#"Nível de Obesidade" = text, #"Ordem Nível" = Int64.Type, #"Grupo de Peso" = text, #"Ordem Grupo" = Int64.Type, #"Cor Grupo" = text, #"Classe OMS Equivalente" = text, #"Nível Curto" = text],
+				        {
+				            {"Abaixo do Peso", 1, "Abaixo do peso", 1, "#BFD5D6", "Abaixo do peso", "Abaixo"},
+				            {"Peso Normal", 2, "Peso normal", 2, "#7AA6A9", "Peso normal", "Normal"},
+				            {"Sobrepeso Nível I", 3, "Sobrepeso", 3, "#3A787D", "Sobrepeso", "Sobrep. I"},
+				            {"Sobrepeso Nível II", 4, "Sobrepeso", 3, "#3A787D", "Sobrepeso", "Sobrep. II"},
+				            {"Obesidade Tipo I", 5, "Obesidade", 4, "#163E44", "Obesidade grau I", "Obes. I"},
+				            {"Obesidade Tipo II", 6, "Obesidade", 4, "#163E44", "Obesidade grau II", "Obes. II"},
+				            {"Obesidade Tipo III", 7, "Obesidade", 4, "#163E44", "Obesidade grau III", "Obes. III"}
+				        }
+				    )
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
